@@ -284,13 +284,14 @@ private data class SystemPad(val id: Int, val name: String, val vendor: Int, val
     val isDualShock4: Boolean get() = vendor == 0x054c
 }
 
-private fun queryPads(manager: InputManager): List<SystemPad> =
-    manager.inputDeviceIds.mapNotNull { id ->
+private fun queryPads(manager: InputManager): List<SystemPad> {
+    return manager.inputDeviceIds.toList().mapNotNull { id: Int ->
         val d = manager.getInputDevice(id) ?: return@mapNotNull null
         val gamepad = (d.sources and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
         val joystick = (d.sources and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
         if (gamepad || joystick) SystemPad(id, d.name, d.vendorId, d.productId) else null
     }
+}
 
 /** Confirma, do ponto de vista do próprio Android, quais controles existem no sistema. */
 @Composable
