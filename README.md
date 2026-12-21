@@ -1,9 +1,17 @@
-# Unzip
+# DS4toXbox Bridge
 
-**Upload a full codebase to GitHub from your phone without losing its folder structure.** GitHub mobile can't upload a folder tree, so Unzip lets you upload one ZIP instead. Almost any AI can make the ZIP for you, including ChatGPT and Claude apps.
+App Android (Kotlin + Jetpack Compose + C++/NDK) que intercepta um DualShock 4 (Bluetooth/USB)
+e cria um controle virtual Xbox 360 (045E:028E) via `evdev` + `uinput`, usando o Shizuku (sem root).
 
-1. Tap **Use this template** → **Create a new repository**.
-2. Upload one `.zip` file to the new repository.
-3. Done. Unzip runs automatically. If it pauses, open **Actions → Unzip** and follow the GitHub sign-in.
+## Build (GitHub Actions)
+1. Suba esta pasta para um repositório no GitHub (branch qualquer).
+2. O workflow `.github/workflows/build_apk.yml` roda a cada push e publica o APK em *Actions > Artifacts*.
+3. (Opcional) Para APK release assinado, crie os secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`,
+   `KEY_ALIAS` e `KEY_PASSWORD`.
 
-Delete `.github/workflows/unzip.yml` when you're done, or leave it there. Upload another ZIP later and Unzip will replace the repository with the new version.
+O Gradle Wrapper não é necessário: o workflow instala o Gradle 8.9 diretamente.
+
+## Primeiro uso no aparelho
+1. Siga o "Guia de configuração" dentro do app (Shizuku + Depuração USB (Configurações de segurança) no HyperOS).
+2. Configurações > **Testar ambiente**: confirma se o uid do Shizuku consegue abrir `/dev/uinput`.
+3. Aba Ponte > **Iniciar ponte**; confira na aba Testador.

@@ -1,0 +1,3 @@
+-keep class com.ds4xbox.bridge.nativebridge.** { *; }
+-keep class com.ds4xbox.bridge.shizuku.** { *; }
+-keep class rikka.shizuku.** { *; }
